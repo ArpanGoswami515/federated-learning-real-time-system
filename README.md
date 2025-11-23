@@ -1,28 +1,32 @@
-# Federated Learning Platform
+# Federated Learning Real-Time System
 
-A modern distributed machine learning platform using Docker, WebSockets, and federated learning principles. This application consists of a main server that coordinates training across multiple local servers, each maintaining their own private datasets.
+A distributed machine learning platform built with Docker, WebSockets, and federated learning principles. The system features a main coordination server and multiple local training servers, each processing their own private datasets while contributing to a shared global model through federated averaging.
 
 ## 🏗️ Architecture
 
 ### Main Server
 - **Purpose**: Coordinates federated learning across multiple local servers
-- **Technology**: Python Flask + Flask-SocketIO
+- **Technology**: Python, Flask, Flask-SocketIO
 - **Frontend**: HTML, CSS, JavaScript
 - **Features**:
-  - WebSocket-based real-time communication
-  - Dashboard showing connected servers
-  - Training orchestration and model aggregation
-  - Activity monitoring and logging
+  - Real-time bidirectional communication via WebSockets
+  - Dashboard displaying connected servers and their status
+  - Training orchestration and model weight aggregation
+  - Activity monitoring and comprehensive logging
+  - Persistent server identification using UUID
+  - Automatic reconnection handling
 
 ### Local Server
 - **Purpose**: Performs local training on private datasets
-- **Technology**: Python Flask + Flask-SocketIO + python-socketio (client)
-- **Frontend**: HTML, CSS, JavaScript with Chart.js
+- **Technology**: Python, Flask, Flask-SocketIO, python-socketio (client)
+- **Frontend**: HTML, CSS, JavaScript
 - **Features**:
-  - WebSocket client connection to main server
-  - Simulated local training
-  - Real-time metrics visualization
-  - Training progress tracking
+  - Dual WebSocket system (client for main server, server for frontend)
+  - Independent model training with configurable parameters
+  - Real-time metrics tracking (loss, accuracy, epochs)
+  - Manual and automatic connection management
+  - Model weight transmission to main server
+  - Live status updates and activity logs
 
 ## 📋 Prerequisites
 
@@ -98,29 +102,33 @@ Access at: http://localhost:5001
 
 ## 📊 How to Use
 
-### 1. Start Training
+### 1. Training on Local Servers
 
-1. Open the Main Server dashboard (http://localhost:5000)
-2. Wait for local servers to connect (they auto-connect on startup)
+1. Open a Local Server dashboard (e.g., http://localhost:5001)
+2. Verify connection to main server (auto-connects on startup)
 3. Configure training parameters:
-   - Training Round number
    - Number of epochs
    - Learning rate
-4. Click "Start Global Training"
+4. Click "Train Model" to start local training
+5. Click "Test Model" to evaluate the trained model
+6. Click "Send Model to Global" to submit weights to the main server
 
-### 2. Monitor Progress
+### 2. Global Model Coordination
 
-- **Main Server Dashboard**: Shows all connected servers, training status, and aggregated results
-- **Local Server Dashboard**: Shows individual training progress, metrics charts, and connection status
+1. Open the Main Server dashboard (http://localhost:5000)
+2. Monitor all connected servers and their training status
+3. Configure global training parameters:
+   - Training round number
+   - Number of epochs
+   - Learning rate
+4. Click "Start Global Training" to initiate coordinated training
+5. Main server aggregates received model weights
+6. Updated global model is distributed back to local servers
 
-### 3. Federated Learning Flow
+### 3. Monitoring Progress
 
-1. Main server broadcasts training command to all connected local servers
-2. Each local server trains on its private dataset
-3. Local servers send model weights back to main server
-4. Main server aggregates weights (federated averaging)
-5. Updated global model is sent back to local servers
-6. Process repeats for multiple rounds
+- **Main Server Dashboard**: Displays all connected servers, aggregated training metrics, and global model status
+- **Local Server Dashboard**: Shows individual training progress, current metrics, and connection status with real-time updates
 
 ## 🐳 Docker Configuration
 
@@ -202,32 +210,61 @@ docker/
 ## 🎯 Features
 
 ### Main Server
-- ✅ WebSocket-based server for multiple connections
-- ✅ Real-time server status monitoring
-- ✅ Training orchestration
-- ✅ Model aggregation (simulated)
-- ✅ Activity logging
-- ✅ Modern, responsive UI
+- ✅ WebSocket-based server supporting multiple concurrent connections
+- ✅ Real-time server status monitoring with automatic updates
+- ✅ Coordinated training orchestration across distributed servers
+- ✅ Model weight aggregation using federated averaging
+- ✅ Comprehensive activity logging with timestamps
+- ✅ Persistent server identification via UUID
+- ✅ Automatic reconnection detection and handling
+- ✅ Modern, responsive dashboard UI
+- ✅ Device count tracking and management
 
 ### Local Server
-- ✅ WebSocket client connection
-- ✅ Simulated training process
-- ✅ Real-time metrics (loss, accuracy)
-- ✅ Interactive charts (Chart.js)
-- ✅ Progress visualization
-- ✅ Connection management
+- ✅ Dual WebSocket architecture (client and server)
+- ✅ Independent model training with background thread execution
+- ✅ Real-time metrics broadcasting (loss, accuracy, epoch progress)
+- ✅ Manual connection controls with custom main server URL support
+- ✅ Automatic and manual model weight submission
+- ✅ Training and testing capabilities
+- ✅ Live status synchronization
+- ✅ Interactive dashboard with control buttons
+- ✅ Persistent client identification for reconnection
 
-## 🔮 Future Enhancements
+## 🔧 Technical Stack
 
-- [ ] Real machine learning model implementation
-- [ ] Actual federated averaging algorithm
-- [ ] Support for different ML frameworks (TensorFlow, PyTorch)
-- [ ] Authentication and security
-- [ ] Model versioning
-- [ ] Advanced aggregation strategies
-- [ ] Differential privacy
-- [ ] Client selection algorithms
-- [ ] Performance metrics and analytics
+### Frontend
+- **HTML5**: Structure and layout for dashboard interfaces
+- **CSS3**: Responsive styling and modern UI design
+- **JavaScript (ES6+)**: Client-side logic, WebSocket handling, and dynamic UI updates
+- **Socket.IO Client**: Real-time bidirectional communication with backend servers
+
+### Backend
+- **Python 3.11**: Core programming language
+- **Flask**: Lightweight web framework for REST API and static file serving
+- **Flask-SocketIO**: WebSocket server implementation for real-time communication
+- **python-socketio**: WebSocket client library for local-to-main server communication
+- **Threading**: Background execution for training processes
+
+### Infrastructure
+- **Docker**: Containerization for isolated, reproducible environments
+- **Docker Compose**: Multi-container orchestration and service management
+- **Health Checks**: Automatic service availability monitoring
+
+### Development Tools
+- **Visual Studio Code**: Primary IDE for development and debugging
+- **Git**: Version control and collaboration
+
+## 🔮 System Capabilities
+
+- **Distributed Training**: Multiple local servers train independently on private datasets
+- **Federated Averaging**: Main server aggregates model weights from all participants
+- **Real-Time Communication**: Instant updates across all servers using WebSocket protocol
+- **Scalable Architecture**: Easy addition of new local servers via Docker Compose configuration
+- **Persistent Connections**: UUID-based identification prevents duplicate server registration
+- **Background Processing**: Non-blocking training execution with progress streaming
+- **Manual Controls**: Train, test, and send model operations with user-triggered actions
+- **Automatic Coordination**: Global training commands broadcast to all connected servers simultaneously
 
 ## 🐛 Troubleshooting
 
@@ -250,10 +287,14 @@ ports:
 2. Firewall allows WebSocket connections
 3. URLs in frontend code match your deployment
 
+### Training button stays disabled
+
+**Solution**: Ensure the server is connected to the main server. The training button is only enabled when a successful connection is established.
+
+### "Send Model to Global" button greyed out
+
+**Solution**: This button activates only after completing training or testing. The system automatically enables it when the model is ready to be sent.
+
 ## 📝 License
 
 This project is for educational and research purposes.
-
-## 👥 Contributing
-
-Feel free to submit issues and enhancement requests!
