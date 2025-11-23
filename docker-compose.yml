@@ -1,0 +1,77 @@
+services:
+  main-server:
+    build:
+      context: ./main-server
+      dockerfile: Dockerfile
+    container_name: federated-main-server
+    ports:
+      - "5000:5000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - federated-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5000/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  local-server-1:
+    build:
+      context: ./local-server
+      dockerfile: Dockerfile
+    container_name: federated-local-server-1
+    ports:
+      - "5001:5001"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MAIN_SERVER_URL=http://main-server:5000
+      - SERVER_NAME=LocalServer-Alpha
+    networks:
+      - federated-network
+    depends_on:
+      main-server:
+        condition: service_healthy
+    restart: unless-stopped
+
+  local-server-2:
+    build:
+      context: ./local-server
+      dockerfile: Dockerfile
+    container_name: federated-local-server-2
+    ports:
+      - "5002:5001"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MAIN_SERVER_URL=http://main-server:5000
+      - SERVER_NAME=LocalServer-Beta
+    networks:
+      - federated-network
+    depends_on:
+      main-server:
+        condition: service_healthy
+    restart: unless-stopped
+
+  local-server-3:
+    build:
+      context: ./local-server
+      dockerfile: Dockerfile
+    container_name: federated-local-server-3
+    ports:
+      - "5003:5001"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MAIN_SERVER_URL=http://main-server:5000
+      - SERVER_NAME=LocalServer-Gamma
+    networks:
+      - federated-network
+    depends_on:
+      main-server:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  federated-network:
+    driver: bridge

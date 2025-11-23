@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Federated Learning - Main Server Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌐 Federated Learning Main Server</h1>
+            <p class="subtitle">Coordinating distributed machine learning across local servers</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🖥️</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="connectedServers">0</div>
+                    <div class="stat-label">Connected Servers</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📥</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="receivedModels">0</div>
+                    <div class="stat-label">Received Models</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔄</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="globalModelVersion">v0</div>
+                    <div class="stat-label">Global Model Version</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="globalAccuracy">--</div>
+                    <div class="stat-label">Global Test Accuracy</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="control-panel">
+            <h2>Federated Learning Controls</h2>
+            <div class="control-sections">
+                <div class="control-section">
+                    <h3>1. Train Local Models</h3>
+                    <div class="control-form">
+                        <div class="form-group">
+                            <label for="epochs">Epochs:</label>
+                            <input type="number" id="epochs" value="10" min="1" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="learningRate">Learning Rate:</label>
+                            <input type="number" id="learningRate" value="0.01" step="0.001" min="0.0001">
+                        </div>
+                        <button id="startTrainingBtn" class="btn btn-primary" disabled>🚀 Start Training on All Servers</button>
+                    </div>
+                </div>
+                
+                <div class="control-section">
+                    <h3>2. Aggregate Models (FedAvg)</h3>
+                    <div class="control-form">
+                        <p class="control-hint">Aggregate received models using Federated Averaging</p>
+                        <button id="aggregateBtn" class="btn btn-success" disabled>🔄 Aggregate Models</button>
+                    </div>
+                </div>
+                
+                <div class="control-section">
+                    <h3>3. Test & Distribute</h3>
+                    <div class="control-form">
+                        <button id="testGlobalBtn" class="btn btn-info" disabled>🧪 Test Global Model</button>
+                        <button id="distributeBtn" class="btn btn-warning" disabled>📤 Distribute Global Model</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="servers-section">
+            <h2>Connected Local Servers</h2>
+            <div id="serversList" class="servers-list">
+                <div class="empty-state">
+                    <p>No local servers connected yet...</p>
+                    <p class="hint">Waiting for local servers to connect via WebSocket</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="activity-section">
+            <h2>Training Activity Log</h2>
+            <div id="activityLog" class="activity-log">
+                <div class="log-entry">
+                    <span class="log-time">[System]</span>
+                    <span class="log-message">Main server started and ready to accept connections</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

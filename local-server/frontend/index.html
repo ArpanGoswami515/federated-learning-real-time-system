@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Federated Learning - Local Server</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖥️ Local Server Dashboard</h1>
+            <p class="subtitle" id="serverName">Loading...</p>
+        </header>
+
+        <div class="status-section">
+            <div class="status-card">
+                <div class="status-header">
+                    <h2>Connection Status</h2>
+                    <div class="connection-indicator" id="connectionIndicator">
+                        <span class="dot disconnected"></span>
+                        <span id="connectionStatus">Disconnected</span>
+                    </div>
+                </div>
+                <div class="status-body">
+                    <div class="status-item">
+                        <span class="label">Server Status:</span>
+                        <span class="value" id="serverStatus">Idle</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Train Dataset:</span>
+                        <span class="value" id="trainDatasetSize">0 samples</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Test Dataset:</span>
+                        <span class="value" id="testDatasetSize">0 samples</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Model Version:</span>
+                        <span class="value" id="modelVersion">v0</span>
+                    </div>
+                </div>
+                <div class="connection-controls">
+                    <input type="text" id="mainServerUrl" placeholder="Leave empty to use: main-server:5000" value="">
+                    <button id="connectBtn" class="btn btn-primary">Connect to Main Server</button>
+                    <button id="disconnectBtn" class="btn btn-secondary" disabled>Disconnect</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="control-section">
+            <h2>Federated Learning Controls</h2>
+            <div class="control-card">
+                <div class="control-group">
+                    <label for="epochsInput">Training Epochs:</label>
+                    <input type="number" id="epochsInput" min="1" max="50" value="10">
+                </div>
+                <div class="control-group">
+                    <label for="learningRateInput">Learning Rate:</label>
+                    <input type="number" id="learningRateInput" step="0.001" min="0.001" max="1" value="0.01">
+                </div>
+                <div class="control-buttons">
+                    <button id="trainBtn" class="btn btn-success" disabled>🏋️ Train Model</button>
+                    <button id="testBtn" class="btn btn-info" disabled>🧪 Test Model</button>
+                    <button id="sendModelBtn" class="btn btn-warning" disabled>📤 Send Model to Global</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="training-section">
+            <h2>Training & Testing Metrics</h2>
+            <div class="training-card">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Current Epoch</div>
+                        <div class="metric-value" id="currentEpoch">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Training Loss</div>
+                        <div class="metric-value" id="currentLoss">0.0000</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Training Accuracy</div>
+                        <div class="metric-value" id="currentAccuracy">0.00%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Test Loss</div>
+                        <div class="metric-value" id="testLoss">--</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Test Accuracy</div>
+                        <div class="metric-value" id="testAccuracy">--</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="logs-section">
+            <h2>Activity Logs</h2>
+            <div id="logsContainer" class="logs-container">
+                <div class="log-entry info">
+                    <span class="log-time">[System]</span>
+                    <span class="log-message">Local server initialized. Click 'Connect' to join main server.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
