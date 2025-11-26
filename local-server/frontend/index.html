@@ -9,98 +9,98 @@
 <body>
     <div class="container">
         <header>
-            <h1>🖥️ Local Server Dashboard</h1>
-            <p class="subtitle" id="serverName">Loading...</p>
+            <h1>📡 Edge Node Interface</h1>
+            <p class="subtitle" id="serverName">Initializing...</p>
         </header>
 
-        <div class="status-section">
-            <div class="status-card">
-                <div class="status-header">
-                    <h2>Connection Status</h2>
-                    <div class="connection-indicator" id="connectionIndicator">
-                        <span class="dot disconnected"></span>
-                        <span id="connectionStatus">Disconnected</span>
+        <div class="network-section">
+            <div class="network-card">
+                <div class="network-header">
+                    <h2>Network Connectivity</h2>
+                    <div class="link-indicator" id="connectionIndicator">
+                        <span class="status-dot offline"></span>
+                        <span id="connectionStatus">Offline</span>
                     </div>
                 </div>
-                <div class="status-body">
-                    <div class="status-item">
-                        <span class="label">Server Status:</span>
-                        <span class="value" id="serverStatus">Idle</span>
+                <div class="network-details">
+                    <div class="detail-row">
+                        <span class="detail-key">Node State:</span>
+                        <span class="detail-val" id="serverStatus">Standby</span>
                     </div>
-                    <div class="status-item">
-                        <span class="label">Train Dataset:</span>
-                        <span class="value" id="trainDatasetSize">0 samples</span>
+                    <div class="detail-row">
+                        <span class="detail-key">Training Samples:</span>
+                        <span class="detail-val" id="trainDatasetSize">0 records</span>
                     </div>
-                    <div class="status-item">
-                        <span class="label">Test Dataset:</span>
-                        <span class="value" id="testDatasetSize">0 samples</span>
+                    <div class="detail-row">
+                        <span class="detail-key">Validation Samples:</span>
+                        <span class="detail-val" id="testDatasetSize">0 records</span>
                     </div>
-                    <div class="status-item">
-                        <span class="label">Model Version:</span>
-                        <span class="value" id="modelVersion">v0</span>
+                    <div class="detail-row">
+                        <span class="detail-key">Build Number:</span>
+                        <span class="detail-val" id="modelVersion">v0</span>
                     </div>
                 </div>
-                <div class="connection-controls">
-                    <input type="text" id="mainServerUrl" placeholder="Leave empty to use: main-server:5000" value="">
-                    <button id="connectBtn" class="btn btn-primary">Connect to Main Server</button>
-                    <button id="disconnectBtn" class="btn btn-secondary" disabled>Disconnect</button>
+                <div class="network-actions">
+                    <input type="text" id="mainServerUrl" placeholder="Coordinator URL (default: main-server:5000)" value="">
+                    <button id="connectBtn" class="btn btn-connect">Establish Link</button>
+                    <button id="disconnectBtn" class="btn btn-disconnect" disabled>Terminate Link</button>
                 </div>
             </div>
         </div>
 
-        <div class="control-section">
-            <h2>Federated Learning Controls</h2>
-            <div class="control-card">
-                <div class="control-group">
-                    <label for="epochsInput">Training Epochs:</label>
+        <div class="operations-section">
+            <h2>Learning Operations</h2>
+            <div class="operations-card">
+                <div class="param-group">
+                    <label for="epochsInput">Iteration Count:</label>
                     <input type="number" id="epochsInput" min="1" max="50" value="10">
                 </div>
-                <div class="control-group">
-                    <label for="learningRateInput">Learning Rate:</label>
+                <div class="param-group">
+                    <label for="learningRateInput">Step Factor:</label>
                     <input type="number" id="learningRateInput" step="0.001" min="0.001" max="1" value="0.01">
                 </div>
-                <div class="control-buttons">
-                    <button id="trainBtn" class="btn btn-success" disabled>🏋️ Train Model</button>
-                    <button id="testBtn" class="btn btn-info" disabled>🧪 Test Model</button>
-                    <button id="sendModelBtn" class="btn btn-warning" disabled>📤 Send Model to Global</button>
+                <div class="action-grid">
+                    <button id="trainBtn" class="btn btn-train" disabled>▶ Execute Training</button>
+                    <button id="testBtn" class="btn btn-evaluate" disabled>✓ Run Validation</button>
+                    <button id="sendModelBtn" class="btn btn-upload" disabled>↑ Upload Weights</button>
                 </div>
             </div>
         </div>
 
-        <div class="training-section">
-            <h2>Training & Testing Metrics</h2>
-            <div class="training-card">
-                <div class="metrics-grid">
-                    <div class="metric-card">
-                        <div class="metric-label">Current Epoch</div>
-                        <div class="metric-value" id="currentEpoch">0</div>
+        <div class="analytics-section">
+            <h2>Performance Analytics</h2>
+            <div class="analytics-card">
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-title">Iteration</div>
+                        <div class="stat-number" id="currentEpoch">0</div>
                     </div>
-                    <div class="metric-card">
-                        <div class="metric-label">Training Loss</div>
-                        <div class="metric-value" id="currentLoss">0.0000</div>
+                    <div class="stat-box">
+                        <div class="stat-title">Loss Value</div>
+                        <div class="stat-number" id="currentLoss">0.0000</div>
                     </div>
-                    <div class="metric-card">
-                        <div class="metric-label">Training Accuracy</div>
-                        <div class="metric-value" id="currentAccuracy">0.00%</div>
+                    <div class="stat-box">
+                        <div class="stat-title">Train Score</div>
+                        <div class="stat-number" id="currentAccuracy">0.00%</div>
                     </div>
-                    <div class="metric-card">
-                        <div class="metric-label">Test Loss</div>
-                        <div class="metric-value" id="testLoss">--</div>
+                    <div class="stat-box">
+                        <div class="stat-title">Val Loss</div>
+                        <div class="stat-number" id="testLoss">--</div>
                     </div>
-                    <div class="metric-card">
-                        <div class="metric-label">Test Accuracy</div>
-                        <div class="metric-value" id="testAccuracy">--</div>
+                    <div class="stat-box">
+                        <div class="stat-title">Val Score</div>
+                        <div class="stat-number" id="testAccuracy">--</div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="logs-section">
-            <h2>Activity Logs</h2>
-            <div id="logsContainer" class="logs-container">
-                <div class="log-entry info">
-                    <span class="log-time">[System]</span>
-                    <span class="log-message">Local server initialized. Click 'Connect' to join main server.</span>
+        <div class="console-section">
+            <h2>System Console</h2>
+            <div id="logsContainer" class="console-output">
+                <div class="console-line info">
+                    <span class="console-prefix">[INFO]</span>
+                    <span class="console-text">Edge node ready. Establish connection to coordinator.</span>
                 </div>
             </div>
         </div>

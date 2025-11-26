@@ -112,8 +112,8 @@ function updateServersList() {
     if (connectedServers.length === 0) {
         serversListEl.innerHTML = `
             <div class="empty-state">
-                <p>No local servers connected yet...</p>
-                <p class="hint">Waiting for local servers to connect via WebSocket</p>
+                <p>No edge nodes online...</p>
+                <p class="hint">Awaiting node connections through real-time channel</p>
             </div>
         `;
         return;
@@ -152,10 +152,10 @@ function updateServerCard(serverId, updates) {
 function addLogEntry(message, type = 'info') {
     const timestamp = new Date().toLocaleTimeString();
     const logEntry = document.createElement('div');
-    logEntry.className = `log-entry ${type}`;
+    logEntry.className = `event-entry ${type}`;
     logEntry.innerHTML = `
-        <span class="log-time">[${timestamp}]</span>
-        <span class="log-message">${message}</span>
+        <span class="event-time">[${timestamp}]</span>
+        <span class="event-message">${message}</span>
     `;
     activityLogEl.insertBefore(logEntry, activityLogEl.firstChild);
     

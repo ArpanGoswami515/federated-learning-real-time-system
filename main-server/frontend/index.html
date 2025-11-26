@@ -9,93 +9,98 @@
 <body>
     <div class="container">
         <header>
-            <h1>🌐 Federated Learning Main Server</h1>
-            <p class="subtitle">Coordinating distributed machine learning across local servers</p>
+            <h1>⚡ Distributed ML Coordinator</h1>
+            <p class="subtitle">Orchestrating collaborative learning across edge nodes</p>
         </header>
 
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-icon">🖥️</div>
                 <div class="stat-content">
+                    <div class="stat-label">Active Edge Nodes</div>
                     <div class="stat-value" id="connectedServers">0</div>
-                    <div class="stat-label">Connected Servers</div>
                 </div>
+                <div class="stat-icon">💻</div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon">📥</div>
                 <div class="stat-content">
+                    <div class="stat-label">Aggregated Weights</div>
                     <div class="stat-value" id="receivedModels">0</div>
-                    <div class="stat-label">Received Models</div>
                 </div>
+                <div class="stat-icon">⚙️</div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon">🔄</div>
                 <div class="stat-content">
+                    <div class="stat-label">Current Build</div>
                     <div class="stat-value" id="globalModelVersion">v0</div>
-                    <div class="stat-label">Global Model Version</div>
                 </div>
+                <div class="stat-icon">🔧</div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon">📊</div>
                 <div class="stat-content">
+                    <div class="stat-label">Performance Score</div>
                     <div class="stat-value" id="globalAccuracy">--</div>
-                    <div class="stat-label">Global Test Accuracy</div>
+                </div>
+                <div class="stat-icon">📈</div>
+            </div>
+        </div>
+
+        <div class="workflow-panel">
+            <h2>Collaborative Learning Workflow</h2>
+            <div class="workflow-steps">
+                <div class="workflow-step">
+                    <div class="step-badge">Step 1</div>
+                    <h3>Initialize Edge Training</h3>
+                    <div class="step-controls">
+                        <div class="input-row">
+                            <div class="input-field">
+                                <label for="epochs">Iterations:</label>
+                                <input type="number" id="epochs" value="10" min="1" max="100">
+                            </div>
+                            <div class="input-field">
+                                <label for="learningRate">Step Size:</label>
+                                <input type="number" id="learningRate" value="0.01" step="0.001" min="0.0001">
+                            </div>
+                        </div>
+                        <button id="startTrainingBtn" class="btn btn-launch" disabled>▶ Launch Node Training</button>
+                    </div>
+                </div>
+                
+                <div class="workflow-step">
+                    <div class="step-badge">Step 2</div>
+                    <h3>Merge Weight Parameters</h3>
+                    <div class="step-controls">
+                        <p class="step-hint">Combine received parameters using ensemble averaging</p>
+                        <button id="aggregateBtn" class="btn btn-merge" disabled>⚡ Merge Weights</button>
+                    </div>
+                </div>
+                
+                <div class="workflow-step">
+                    <div class="step-badge">Step 3</div>
+                    <h3>Validate & Deploy</h3>
+                    <div class="step-controls">
+                        <button id="testGlobalBtn" class="btn btn-validate" disabled>✓ Validate Build</button>
+                        <button id="distributeBtn" class="btn btn-deploy" disabled>↓ Deploy to Nodes</button>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="control-panel">
-            <h2>Federated Learning Controls</h2>
-            <div class="control-sections">
-                <div class="control-section">
-                    <h3>1. Train Local Models</h3>
-                    <div class="control-form">
-                        <div class="form-group">
-                            <label for="epochs">Epochs:</label>
-                            <input type="number" id="epochs" value="10" min="1" max="100">
-                        </div>
-                        <div class="form-group">
-                            <label for="learningRate">Learning Rate:</label>
-                            <input type="number" id="learningRate" value="0.01" step="0.001" min="0.0001">
-                        </div>
-                        <button id="startTrainingBtn" class="btn btn-primary" disabled>🚀 Start Training on All Servers</button>
-                    </div>
-                </div>
-                
-                <div class="control-section">
-                    <h3>2. Aggregate Models (FedAvg)</h3>
-                    <div class="control-form">
-                        <p class="control-hint">Aggregate received models using Federated Averaging</p>
-                        <button id="aggregateBtn" class="btn btn-success" disabled>🔄 Aggregate Models</button>
-                    </div>
-                </div>
-                
-                <div class="control-section">
-                    <h3>3. Test & Distribute</h3>
-                    <div class="control-form">
-                        <button id="testGlobalBtn" class="btn btn-info" disabled>🧪 Test Global Model</button>
-                        <button id="distributeBtn" class="btn btn-warning" disabled>📤 Distribute Global Model</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="servers-section">
-            <h2>Connected Local Servers</h2>
-            <div id="serversList" class="servers-list">
+        <div class="nodes-section">
+            <h2>Edge Node Registry</h2>
+            <div id="serversList" class="nodes-grid">
                 <div class="empty-state">
-                    <p>No local servers connected yet...</p>
-                    <p class="hint">Waiting for local servers to connect via WebSocket</p>
+                    <p>No edge nodes online...</p>
+                    <p class="hint">Awaiting node connections through real-time channel</p>
                 </div>
             </div>
         </div>
 
-        <div class="activity-section">
-            <h2>Training Activity Log</h2>
-            <div id="activityLog" class="activity-log">
-                <div class="log-entry">
-                    <span class="log-time">[System]</span>
-                    <span class="log-message">Main server started and ready to accept connections</span>
+        <div class="events-section">
+            <h2>System Event Stream</h2>
+            <div id="activityLog" class="events-log">
+                <div class="event-entry">
+                    <span class="event-time">[SYSTEM]</span>
+                    <span class="event-message">Coordinator initialized and listening for edge nodes</span>
                 </div>
             </div>
         </div>

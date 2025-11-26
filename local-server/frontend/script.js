@@ -81,17 +81,17 @@ socket.on('model_updated', (data) => {
 
 // Update UI functions
 function updateConnectionStatus(connected) {
-    const dot = connectionIndicatorEl.querySelector('.dot');
+    const dot = connectionIndicatorEl.querySelector('.status-dot');
     if (connected) {
-        dot.className = 'dot connected';
-        connectionStatusEl.textContent = 'Connected';
+        dot.className = 'status-dot online';
+        connectionStatusEl.textContent = 'Online';
         connectBtn.disabled = true;
         disconnectBtn.disabled = false;
         trainBtn.disabled = false;
         testBtn.disabled = false;
     } else {
-        dot.className = 'dot disconnected';
-        connectionStatusEl.textContent = 'Disconnected';
+        dot.className = 'status-dot offline';
+        connectionStatusEl.textContent = 'Offline';
         connectBtn.disabled = false;
         disconnectBtn.disabled = true;
         trainBtn.disabled = true;
@@ -103,8 +103,8 @@ function updateConnectionStatus(connected) {
 function updateStatus(status) {
     serverNameEl.textContent = status.name;
     serverStatusEl.textContent = formatStatus(status.status);
-    trainDatasetSizeEl.textContent = `${status.train_dataset_size.toLocaleString()} samples`;
-    testDatasetSizeEl.textContent = `${status.test_dataset_size.toLocaleString()} samples`;
+    trainDatasetSizeEl.textContent = `${status.train_dataset_size.toLocaleString()} records`;
+    testDatasetSizeEl.textContent = `${status.test_dataset_size.toLocaleString()} records`;
     modelVersionEl.textContent = `v${status.model_version || 0}`;
     updateConnectionStatus(status.connected);
     
@@ -142,10 +142,10 @@ function updateTrainingProgress(data) {
 function addLogEntry(message, level = 'info', timestamp = null) {
     const time = timestamp || new Date().toLocaleTimeString();
     const logEntry = document.createElement('div');
-    logEntry.className = `log-entry ${level}`;
+    logEntry.className = `console-line ${level}`;
     logEntry.innerHTML = `
-        <span class="log-time">[${time}]</span>
-        <span class="log-message">${message}</span>
+        <span class="console-prefix">[${level.toUpperCase()}]</span>
+        <span class="console-text">${message}</span>
     `;
     logsContainerEl.insertBefore(logEntry, logsContainerEl.firstChild);
     
@@ -157,11 +157,11 @@ function addLogEntry(message, level = 'info', timestamp = null) {
 
 function formatStatus(status) {
     const statusMap = {
-        'idle': 'Idle',
-        'training': 'Training',
-        'weights_submitted': 'Weights Submitted',
-        'model_updated': 'Model Updated',
-        'disconnected': 'Disconnected'
+        'idle': 'Standby',
+        'training': 'Processing',
+        'weights_submitted': 'Weights Uploaded',
+        'model_updated': 'Build Updated',
+        'disconnected': 'Offline'
     };
     return statusMap[status] || status;
 }
