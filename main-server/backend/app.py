@@ -463,4 +463,4 @@ def handle_distribute_global_model():
 
 if __name__ == '__main__':
     logger.info('Starting Main Server...')
-    socketio.run(app, host='0.0.0.0', port=5000, debug=True)
+    socketio.run(app, host='0.0.0.0', port=5000, debug=True, allow_unsafe_werkzeug=True)

@@ -3,107 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Federated Learning - Main Server Dashboard</title>
+    <title>Route Control Room - Coordinator</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>⚡ Distributed ML Coordinator</h1>
-            <p class="subtitle">Orchestrating collaborative learning across edge nodes</p>
-        </header>
+    <div class="app-shell">
+        <aside class="sidepanel">
+            <div class="brand">
+                <div class="brand-mark">RC</div>
+                <div class="brand-text">
+                    <div class="brand-title">Route Control Room</div>
+                    <div class="brand-subtitle">Global coordinator</div>
+                </div>
+            </div>
 
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-content">
-                    <div class="stat-label">Active Edge Nodes</div>
-                    <div class="stat-value" id="connectedServers">0</div>
-                </div>
-                <div class="stat-icon">💻</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-content">
-                    <div class="stat-label">Aggregated Weights</div>
-                    <div class="stat-value" id="receivedModels">0</div>
-                </div>
-                <div class="stat-icon">⚙️</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-content">
-                    <div class="stat-label">Current Build</div>
-                    <div class="stat-value" id="globalModelVersion">v0</div>
-                </div>
-                <div class="stat-icon">🔧</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-content">
-                    <div class="stat-label">Performance Score</div>
-                    <div class="stat-value" id="globalAccuracy">--</div>
-                </div>
-                <div class="stat-icon">📈</div>
-            </div>
-        </div>
-
-        <div class="workflow-panel">
-            <h2>Collaborative Learning Workflow</h2>
-            <div class="workflow-steps">
-                <div class="workflow-step">
-                    <div class="step-badge">Step 1</div>
-                    <h3>Initialize Edge Training</h3>
-                    <div class="step-controls">
-                        <div class="input-row">
-                            <div class="input-field">
-                                <label for="epochs">Iterations:</label>
-                                <input type="number" id="epochs" value="10" min="1" max="100">
-                            </div>
-                            <div class="input-field">
-                                <label for="learningRate">Step Size:</label>
-                                <input type="number" id="learningRate" value="0.01" step="0.001" min="0.0001">
-                            </div>
-                        </div>
-                        <button id="startTrainingBtn" class="btn btn-launch" disabled>▶ Launch Node Training</button>
+            <div class="sidepanel-block">
+                <div class="sidepanel-title">Live Snapshot</div>
+                <div class="kpi-list">
+                    <div class="kpi">
+                        <div class="kpi-label">Edge nodes</div>
+                        <div class="kpi-value" id="connectedServers">0</div>
                     </div>
-                </div>
-                
-                <div class="workflow-step">
-                    <div class="step-badge">Step 2</div>
-                    <h3>Merge Weight Parameters</h3>
-                    <div class="step-controls">
-                        <p class="step-hint">Combine received parameters using ensemble averaging</p>
-                        <button id="aggregateBtn" class="btn btn-merge" disabled>⚡ Merge Weights</button>
+                    <div class="kpi">
+                        <div class="kpi-label">Models received</div>
+                        <div class="kpi-value" id="receivedModels">0</div>
                     </div>
-                </div>
-                
-                <div class="workflow-step">
-                    <div class="step-badge">Step 3</div>
-                    <h3>Validate & Deploy</h3>
-                    <div class="step-controls">
-                        <button id="testGlobalBtn" class="btn btn-validate" disabled>✓ Validate Build</button>
-                        <button id="distributeBtn" class="btn btn-deploy" disabled>↓ Deploy to Nodes</button>
+                    <div class="kpi">
+                        <div class="kpi-label">Global build</div>
+                        <div class="kpi-value" id="globalModelVersion">v0</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi-label">Validation score</div>
+                        <div class="kpi-value" id="globalAccuracy">--</div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="nodes-section">
-            <h2>Edge Node Registry</h2>
-            <div id="serversList" class="nodes-grid">
-                <div class="empty-state">
-                    <p>No edge nodes online...</p>
-                    <p class="hint">Awaiting node connections through real-time channel</p>
+            <div class="sidepanel-block">
+                <div class="sidepanel-title">Run Controls</div>
+                <div class="control-row">
+                    <label class="control-label" for="epochs">Training cycles</label>
+                    <input class="control-input" type="number" id="epochs" value="10" min="1" max="100">
                 </div>
+                <div class="control-row">
+                    <label class="control-label" for="learningRate">Learning rate</label>
+                    <input class="control-input" type="number" id="learningRate" value="0.01" step="0.001" min="0.0001">
+                </div>
+                <div class="control-actions">
+                    <button id="startTrainingBtn" class="btn btn-primary" disabled>Start route learning</button>
+                    <button id="aggregateBtn" class="btn btn-secondary" disabled>Aggregate</button>
+                    <div class="control-split">
+                        <button id="testGlobalBtn" class="btn btn-ghost" disabled>Validate</button>
+                        <button id="distributeBtn" class="btn btn-ghost" disabled>Distribute</button>
+                    </div>
+                </div>
+                <p class="microcopy">Controls enable automatically when edge nodes connect and models arrive.</p>
             </div>
-        </div>
+        </aside>
 
-        <div class="events-section">
-            <h2>System Event Stream</h2>
-            <div id="activityLog" class="events-log">
-                <div class="event-entry">
-                    <span class="event-time">[SYSTEM]</span>
-                    <span class="event-message">Coordinator initialized and listening for edge nodes</span>
+        <main class="mainpanel">
+            <header class="topbar">
+                <div class="topbar-title">
+                    <h1>Coordinator Dashboard</h1>
+                    <p class="subtitle">Edge telemetry → federated aggregation → route rollout</p>
                 </div>
-            </div>
-        </div>
+                <div class="topbar-badges">
+                    <span class="badge">Federated</span>
+                    <span class="badge badge-accent">Socket.IO</span>
+                </div>
+            </header>
+
+            <section class="card">
+                <div class="card-header">
+                    <h2>Edge Node Registry</h2>
+                    <span class="card-hint">Live inventory of connected edge nodes</span>
+                </div>
+                <div id="serversList" class="nodes-grid">
+                    <div class="empty-state">
+                        <p>No edge nodes online...</p>
+                        <p class="hint">Awaiting node connections through real-time channel</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header">
+                    <h2>System Event Stream</h2>
+                    <span class="card-hint">What the coordinator is doing right now</span>
+                </div>
+                <div id="activityLog" class="events-log">
+                    <div class="event-entry">
+                        <span class="event-time">[SYSTEM]</span>
+                        <span class="event-message">Coordinator initialized and listening for edge nodes</span>
+                    </div>
+                </div>
+            </section>
+        </main>
     </div>
 
     <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>

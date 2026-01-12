@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSU Interface</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📡 Road Side Unit Interface</h1>
+            <p class="subtitle" id="rsuName">Initializing...</p>
+        </header>
+
+        <div class="connection-section">
+            <div class="connection-card">
+                <div class="card-header">
+                    <h2>Local Server Connection</h2>
+                    <div class="link-status" id="linkStatus">
+                        <span class="status-dot offline"></span>
+                        <span id="linkStatusText">Offline</span>
+                    </div>
+                </div>
+                <div class="connection-body">
+                    <input type="text" id="localServerUrl" placeholder="Local Server URL (e.g., http://local-server-1:5001)" value="">
+                    <button id="connectBtn" class="btn btn-connect">Establish Connection</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-box">
+                <div class="stat-icon">🚗</div>
+                <div class="stat-content">
+                    <div class="stat-label">Connected Vehicles</div>
+                    <div class="stat-value" id="vehicleCount">0</div>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <div class="stat-label">Data Points Collected</div>
+                    <div class="stat-value" id="dataCollected">0</div>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-content">
+                    <div class="stat-label">RSU Status</div>
+                    <div class="stat-value" id="rsuStatus">IDLE</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls-section">
+            <h2>Data Collection Controls</h2>
+            <div class="controls-card">
+                <button id="startCollectionBtn" class="btn btn-start">▶ Start Data Collection</button>
+                <button id="stopCollectionBtn" class="btn btn-stop" disabled>■ Stop Collection</button>
+                <button id="transmitBtn" class="btn btn-transmit" disabled>📤 Transmit to Local Server</button>
+            </div>
+        </div>
+
+        <div class="vehicles-section">
+            <h2>Vehicle Registry</h2>
+            <div id="vehiclesGrid" class="vehicles-grid">
+                <div class="empty-state">
+                    <p>No vehicles detected...</p>
+                    <p class="hint">Start data collection to monitor vehicles</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="routes-section">
+            <h2>Optimal Route Updates</h2>
+            <div id="routesContainer" class="routes-container">
+                <div class="empty-state">
+                    <p>No route optimizations received</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="console-section">
+            <h2>System Console</h2>
+            <div id="consoleOutput" class="console-output">
+                <div class="console-line info">
+                    <span class="console-prefix">[SYSTEM]</span>
+                    <span class="console-text">RSU interface initialized</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

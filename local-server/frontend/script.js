@@ -79,6 +79,16 @@ socket.on('model_updated', (data) => {
     testBtn.disabled = false;
 });
 
+socket.on('rsu_list_update', (data) => {
+    updateRSUList(data.rsus);
+    document.getElementById('rsuCount').textContent = data.count;
+});
+
+socket.on('rsu_data_received', (data) => {
+    addLogEntry(`Data from ${data.rsu_name}: ${data.vehicle_count} vehicles (Total: ${data.total_data_points} collections)`, 'info');
+    document.getElementById('rsuDataCount').textContent = data.total_data_points;
+});
+
 // Update UI functions
 function updateConnectionStatus(connected) {
     const dot = connectionIndicatorEl.querySelector('.status-dot');
@@ -166,6 +176,47 @@ function formatStatus(status) {
     return statusMap[status] || status;
 }
 
+function updateRSUList(rsus) {
+    const rsuGrid = document.getElementById('rsuGrid');
+    
+    if (!rsus || rsus.length === 0) {
+        rsuGrid.innerHTML = `
+            <div class="empty-state">
+                <p>No RSUs connected</p>
+                <p class="hint">Waiting for RSU stations to establish connection</p>
+            </div>
+        `;
+        return;
+    }
+
+    rsuGrid.innerHTML = rsus.map(rsu => `
+        <div class="rsu-card">
+            <div class="rsu-header">
+                <div class="rsu-name">${rsu.rsu_name}</div>
+                <div class="rsu-badge">Active</div>
+            </div>
+            <div class="rsu-info">
+                <div>🚗 Vehicles: ${rsu.vehicle_count || 0}</div>
+                <div>📊 Data Received: ${rsu.data_received || 0}</div>
+                <div>🕒 Connected: ${new Date(rsu.connected_at * 1000).toLocaleTimeString()}</div>
+            </div>
+        </div>
+    `).join('');
+}
+
+async function fetchRSUs() {
+    try {
+        const response = await fetch('/api/rsus');
+        const data = await response.json();
+        
+        updateRSUList(data.rsus);
+        document.getElementById('rsuCount').textContent = data.count;
+        document.getElementById('rsuDataCount').textContent = data.total_data_collected;
+    } catch (error) {
+        console.error('Error fetching RSUs:', error);
+    }
+}
+
 // Fetch current status
 async function fetchStatus() {
     try {
@@ -232,6 +283,8 @@ sendModelBtn.addEventListener('click', () => {
 
 // Initialize
 fetchStatus();
+fetchRSUs();
 
 // Fetch status immediately and periodically
 setInterval(fetchStatus, 3000);
+setInterval(fetchRSUs, 4000);

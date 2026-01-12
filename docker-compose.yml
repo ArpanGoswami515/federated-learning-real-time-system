@@ -72,6 +72,111 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  # RSU Services for Local Server 1
+  rsu-1-1:
+    build:
+      context: ./rsu-server
+      dockerfile: Dockerfile
+    container_name: ev-rsu-1-1
+    ports:
+      - "6001:5001"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOCAL_SERVER_URL=http://local-server-1:5001
+      - RSU_NAME=RSU-Alpha-01
+    networks:
+      - federated-network
+    depends_on:
+      - local-server-1
+    restart: unless-stopped
+
+  rsu-1-2:
+    build:
+      context: ./rsu-server
+      dockerfile: Dockerfile
+    container_name: ev-rsu-1-2
+    ports:
+      - "6002:5001"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOCAL_SERVER_URL=http://local-server-1:5001
+      - RSU_NAME=RSU-Alpha-02
+    networks:
+      - federated-network
+    depends_on:
+      - local-server-1
+    restart: unless-stopped
+
+  # RSU Services for Local Server 2
+  rsu-2-1:
+    build:
+      context: ./rsu-server
+      dockerfile: Dockerfile
+    container_name: ev-rsu-2-1
+    ports:
+      - "6003:5001"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOCAL_SERVER_URL=http://local-server-2:5001
+      - RSU_NAME=RSU-Beta-01
+    networks:
+      - federated-network
+    depends_on:
+      - local-server-2
+    restart: unless-stopped
+
+  rsu-2-2:
+    build:
+      context: ./rsu-server
+      dockerfile: Dockerfile
+    container_name: ev-rsu-2-2
+    ports:
+      - "6004:5001"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOCAL_SERVER_URL=http://local-server-2:5001
+      - RSU_NAME=RSU-Beta-02
+    networks:
+      - federated-network
+    depends_on:
+      - local-server-2
+    restart: unless-stopped
+
+  # RSU Services for Local Server 3
+  rsu-3-1:
+    build:
+      context: ./rsu-server
+      dockerfile: Dockerfile
+    container_name: ev-rsu-3-1
+    ports:
+      - "6005:5001"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOCAL_SERVER_URL=http://local-server-3:5001
+      - RSU_NAME=RSU-Gamma-01
+    networks:
+      - federated-network
+    depends_on:
+      - local-server-3
+    restart: unless-stopped
+
+  rsu-3-2:
+    build:
+      context: ./rsu-server
+      dockerfile: Dockerfile
+    container_name: ev-rsu-3-2
+    ports:
+      - "6006:5001"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOCAL_SERVER_URL=http://local-server-3:5001
+      - RSU_NAME=RSU-Gamma-02
+    networks:
+      - federated-network
+    depends_on:
+      - local-server-3
+    restart: unless-stopped
+
 networks:
   federated-network:
     driver: bridge
