@@ -1,4 +1,4 @@
-from flask import Flask, render_template, jsonify, send_from_directory
+from flask import Flask, render_template, jsonify, send_from_directory, request
 from flask_socketio import SocketIO
 from flask_cors import CORS
 import socketio
@@ -93,7 +93,8 @@ def handle_rsu_registration(data):
         'rsu_name': rsu_name,
         'vehicle_count': data.get('vehicle_count', 0),
         'connected_at': time.time(),
-        'data_received': 0
+        'data_received': 0,
+        'socket_sid': request.sid
     }
     
     add_log(f'RSU registered: {rsu_name} ({len(connected_rsus)} total RSUs)', 'success')
@@ -241,12 +242,18 @@ def generate_and_send_routes_to_rsus():
                 'efficiency_gain': f"+{random.randint(5, 25)}%"
             }
         
-        # Send routes to RSU via Socket.IO
+        rsu_sid = rsu_data.get('socket_sid')
+        if not rsu_sid:
+            continue
+
+        # Send routes to the specific RSU client (not broadcast)
         socketio_server.emit('optimal_routes', {
+            'rsu_id': rsu_id,
+            'rsu_name': rsu_data.get('rsu_name'),
             'routes': routes,
             'route_count': len(routes),
             'model_version': local_model['version']
-        })  # In production, target specific RSU
+        }, to=rsu_sid)
     
     add_log(f'✅ Optimal routes sent to RSUs', 'success')
 
@@ -261,6 +268,16 @@ def simulate_training(epochs, learning_rate):
     data_points = len(rsu_data_collection)
     
     add_log(f'🚀 Starting training: {epochs} epochs, LR={learning_rate}, RSU Data: {data_points} collections from {len(connected_rsus)} RSUs, {total_vehicles} vehicles', 'warning')
+
+    # Notify RSUs that training has started (targeted)
+    for rsu_data in connected_rsus.values():
+        rsu_sid = rsu_data.get('socket_sid')
+        if rsu_sid:
+            socketio_server.emit('training_started', {
+                'epochs': epochs,
+                'learning_rate': learning_rate,
+                'rsu_data_points': data_points
+            }, to=rsu_sid)
     
     for epoch in range(1, epochs + 1):
         if not server_state['training_active']:

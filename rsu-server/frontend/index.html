@@ -7,89 +7,107 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>📡 Road Side Unit Interface</h1>
-            <p class="subtitle" id="rsuName">Initializing...</p>
+    <div class="shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark">RSU</div>
+                <div class="brand-meta">
+                    <div class="brand-title">Roadside Station</div>
+                    <div class="brand-subtitle" id="rsuName">Initializing...</div>
+                </div>
+            </div>
+
+            <div class="topbar-metrics">
+                <div class="metric">
+                    <div class="metric-label">Vehicles</div>
+                    <div class="metric-value" id="vehicleCount">0</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Collections</div>
+                    <div class="metric-value" id="dataCollected">0</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Status</div>
+                    <div class="metric-value" id="rsuStatus">IDLE</div>
+                </div>
+            </div>
         </header>
 
-        <div class="connection-section">
-            <div class="connection-card">
-                <div class="card-header">
-                    <h2>Local Server Connection</h2>
+        <main class="grid">
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>Local Link</h2>
                     <div class="link-status" id="linkStatus">
                         <span class="status-dot offline"></span>
                         <span id="linkStatusText">Offline</span>
                     </div>
                 </div>
-                <div class="connection-body">
-                    <input type="text" id="localServerUrl" placeholder="Local Server URL (e.g., http://local-server-1:5001)" value="">
-                    <button id="connectBtn" class="btn btn-connect">Establish Connection</button>
+                <div class="panel-body">
+                    <label class="field">
+                        <span class="field-label">Local Server URL</span>
+                        <input type="text" id="localServerUrl" placeholder="http://local-server-1:5001" value="">
+                    </label>
+                    <button id="connectBtn" class="btn btn-primary">Connect</button>
+                    <p class="note">This RSU registers and streams aggregated telemetry to its local server.</p>
                 </div>
-            </div>
-        </div>
+            </section>
 
-        <div class="stats-row">
-            <div class="stat-box">
-                <div class="stat-icon">🚗</div>
-                <div class="stat-content">
-                    <div class="stat-label">Connected Vehicles</div>
-                    <div class="stat-value" id="vehicleCount">0</div>
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>Collection Controls</h2>
                 </div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-icon">📊</div>
-                <div class="stat-content">
-                    <div class="stat-label">Data Points Collected</div>
-                    <div class="stat-value" id="dataCollected">0</div>
+                <div class="panel-body controls">
+                    <button id="startCollectionBtn" class="btn btn-start">Start Collection</button>
+                    <button id="stopCollectionBtn" class="btn btn-stop" disabled>Stop</button>
+                    <button id="transmitBtn" class="btn btn-accent" disabled>Transmit Uplink</button>
+                    <div class="helper">
+                        <div class="helper-title">How it works</div>
+                        <div class="helper-text">Vehicles are simulated inside the RSU. “Transmit” sends a compact rollup (counts/averages) to the Local Server.</div>
+                    </div>
                 </div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-icon">⚡</div>
-                <div class="stat-content">
-                    <div class="stat-label">RSU Status</div>
-                    <div class="stat-value" id="rsuStatus">IDLE</div>
-                </div>
-            </div>
-        </div>
+            </section>
 
-        <div class="controls-section">
-            <h2>Data Collection Controls</h2>
-            <div class="controls-card">
-                <button id="startCollectionBtn" class="btn btn-start">▶ Start Data Collection</button>
-                <button id="stopCollectionBtn" class="btn btn-stop" disabled>■ Stop Collection</button>
-                <button id="transmitBtn" class="btn btn-transmit" disabled>📤 Transmit to Local Server</button>
-            </div>
-        </div>
-
-        <div class="vehicles-section">
-            <h2>Vehicle Registry</h2>
-            <div id="vehiclesGrid" class="vehicles-grid">
-                <div class="empty-state">
-                    <p>No vehicles detected...</p>
-                    <p class="hint">Start data collection to monitor vehicles</p>
+            <section class="panel span-2">
+                <div class="panel-head">
+                    <h2>Vehicle Registry</h2>
                 </div>
-            </div>
-        </div>
-
-        <div class="routes-section">
-            <h2>Optimal Route Updates</h2>
-            <div id="routesContainer" class="routes-container">
-                <div class="empty-state">
-                    <p>No route optimizations received</p>
+                <div class="panel-body">
+                    <div id="vehiclesGrid" class="vehicles-grid">
+                        <div class="empty-state">
+                            <p>No vehicles detected...</p>
+                            <p class="hint">Start data collection to monitor vehicles</p>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
+            </section>
 
-        <div class="console-section">
-            <h2>System Console</h2>
-            <div id="consoleOutput" class="console-output">
-                <div class="console-line info">
-                    <span class="console-prefix">[SYSTEM]</span>
-                    <span class="console-text">RSU interface initialized</span>
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>Optimal Routes</h2>
                 </div>
-            </div>
-        </div>
+                <div class="panel-body">
+                    <div id="routesContainer" class="routes-container">
+                        <div class="empty-state">
+                            <p>No route optimizations received</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>Console</h2>
+                </div>
+                <div class="panel-body">
+                    <div id="consoleOutput" class="console-output">
+                        <div class="console-line info">
+                            <span class="console-prefix">[SYSTEM]</span>
+                            <span class="console-text">RSU interface initialized</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
     </div>
 
     <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
